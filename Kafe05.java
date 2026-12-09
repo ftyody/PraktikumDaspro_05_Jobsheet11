@@ -21,6 +21,22 @@ public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) 
     System.out.println("====================================");
     System.out.println("Silakan pilih menu yang Anda inginkan.");
 }
+public static int hitungTotalHarga05(int pilihanMenu, int banyakItem, boolean isMember, int jamKunjung) {
+    int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+    int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+
+    int diskon = 0;
+    if (isMember) {
+        diskon += 10;
+    }
+    boolean isMinuman = pilihanMenu >= 1 && pilihanMenu <= 4;
+    if (jamKunjung >= 14 && jamKunjung <= 16 && isMinuman) {
+        diskon += 20;
+    }
+    int potongan = hargaTotal * diskon / 100;
+    return hargaTotal - potongan;
+}
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
     System.out.print("Masukkan nama pelanggan: ");
@@ -31,7 +47,14 @@ public static void main(String[] args) {
     int jamKunjung = sc.nextInt();
 
     Menu(namaPelanggan, isMember, jamKunjung);
+
+    System.out.print("\nMasukan nomor menu yang ingin dipesan: ");
+    int pilihanMenu = sc.nextInt();
+    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+    int banyakItem = sc.nextInt();
+
+    int totalBayar = hitungTotalHarga05(pilihanMenu, banyakItem, isMember, jamKunjung);
+System.out.println("Total harga untuk pesanan anda: Rp " + totalBayar);
     sc.close();
 }
-}
-    
+}    
