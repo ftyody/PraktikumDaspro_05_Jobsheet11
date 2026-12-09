@@ -5,9 +5,9 @@ public class PengunjungKafe05 {
         daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
     }
 static void daftarPengunjung(String... namaPengunjung) {
-        System.out.println("Daftar Pengunjung Kafe:");
-        for (int i = 0; i < namaPengunjung.length; i++) {
-            System.out.println("- " + namaPengunjung[i]);
-        }
+    System.out.println("Daftar Pengunjung Kafe:");
+    for (String nama : namaPengunjung) {
+        System.out.println("- " + nama);
     }
+}
 }
